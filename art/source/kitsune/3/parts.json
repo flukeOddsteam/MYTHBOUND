@@ -1,0 +1,349 @@
+{
+  "species": "kitsune",
+  "stage": 3,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "tail-09",
+      "file": "tail-09.png",
+      "order": 0,
+      "maskColor": [
+        242,
+        63,
+        63
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 1.6
+    },
+    {
+      "id": "tail-08",
+      "file": "tail-08.png",
+      "order": 1,
+      "maskColor": [
+        63,
+        115,
+        242
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 3.8500000000000005
+    },
+    {
+      "id": "tail-07",
+      "file": "tail-07.png",
+      "order": 2,
+      "maskColor": [
+        168,
+        242,
+        63
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 3.3000000000000003
+    },
+    {
+      "id": "tail-06",
+      "file": "tail-06.png",
+      "order": 3,
+      "maskColor": [
+        242,
+        63,
+        220
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 2.75
+    },
+    {
+      "id": "tail-05",
+      "file": "tail-05.png",
+      "order": 4,
+      "maskColor": [
+        63,
+        242,
+        212
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 2.2
+    },
+    {
+      "id": "tail-04",
+      "file": "tail-04.png",
+      "order": 5,
+      "maskColor": [
+        242,
+        160,
+        63
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 1.6500000000000001
+    },
+    {
+      "id": "tail-03",
+      "file": "tail-03.png",
+      "order": 6,
+      "maskColor": [
+        108,
+        63,
+        242
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 1.1
+    },
+    {
+      "id": "tail-02",
+      "file": "tail-02.png",
+      "order": 7,
+      "maskColor": [
+        71,
+        242,
+        63
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 0.55
+    },
+    {
+      "id": "tail-01",
+      "file": "tail-01.png",
+      "order": 8,
+      "maskColor": [
+        242,
+        63,
+        123
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 0.0
+    },
+    {
+      "id": "aura-1",
+      "file": "aura-1.png",
+      "order": 9,
+      "maskColor": [
+        63,
+        175,
+        242
+      ],
+      "motion": "flicker",
+      "pivot": [
+        42,
+        164
+      ],
+      "amp": 1,
+      "speed": 5,
+      "phase": 0
+    },
+    {
+      "id": "foxfire-1",
+      "file": "foxfire-1.png",
+      "order": 10,
+      "maskColor": [
+        228,
+        242,
+        63
+      ],
+      "motion": "orbit",
+      "pivot": [
+        42,
+        164
+      ],
+      "amp": 2,
+      "speed": 1.8,
+      "phase": 0.0,
+      "flickerHz": 8
+    },
+    {
+      "id": "aura-2",
+      "file": "aura-2.png",
+      "order": 11,
+      "maskColor": [
+        205,
+        63,
+        242
+      ],
+      "motion": "flicker",
+      "pivot": [
+        39,
+        416
+      ],
+      "amp": 1,
+      "speed": 5,
+      "phase": 1
+    },
+    {
+      "id": "foxfire-2",
+      "file": "foxfire-2.png",
+      "order": 12,
+      "maskColor": [
+        63,
+        242,
+        152
+      ],
+      "motion": "orbit",
+      "pivot": [
+        39,
+        416
+      ],
+      "amp": 2,
+      "speed": 1.8,
+      "phase": 2.1,
+      "flickerHz": 8
+    },
+    {
+      "id": "aura-3",
+      "file": "aura-3.png",
+      "order": 13,
+      "maskColor": [
+        242,
+        100,
+        63
+      ],
+      "motion": "flicker",
+      "pivot": [
+        50,
+        616
+      ],
+      "amp": 1,
+      "speed": 5,
+      "phase": 2
+    },
+    {
+      "id": "foxfire-3",
+      "file": "foxfire-3.png",
+      "order": 14,
+      "maskColor": [
+        63,
+        78,
+        242
+      ],
+      "motion": "orbit",
+      "pivot": [
+        50,
+        616
+      ],
+      "amp": 2,
+      "speed": 1.8,
+      "phase": 4.2,
+      "flickerHz": 8
+    },
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 15,
+      "maskColor": [
+        131,
+        242,
+        63
+      ],
+      "motion": "bob",
+      "pivot": [
+        400,
+        680
+      ],
+      "amp": 1,
+      "speed": 1.1,
+      "phase": 0
+    },
+    {
+      "id": "head",
+      "file": "head.png",
+      "order": 16,
+      "maskColor": [
+        242,
+        63,
+        183
+      ],
+      "motion": "bob",
+      "pivot": [
+        272,
+        408
+      ],
+      "amp": 1,
+      "speed": 1.1,
+      "phase": 0
+    },
+    {
+      "id": "eyes-open",
+      "file": "eyes-open.png",
+      "order": 17,
+      "maskColor": [
+        63,
+        235,
+        242
+      ],
+      "motion": "blink",
+      "pivot": [
+        199,
+        280
+      ],
+      "amp": 1,
+      "speed": 0.22,
+      "phase": 0,
+      "alternate": "eyes-closed",
+      "face": {
+        "farEye": [
+          131,
+          279
+        ],
+        "nose": [
+          113,
+          317
+        ],
+        "cheek": [
+          243,
+          328
+        ]
+      }
+    }
+  ]
+}
