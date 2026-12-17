@@ -1,0 +1,101 @@
+{
+  "species": "kappa",
+  "stage": 2,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 0,
+      "maskColor": [
+        245,
+        66,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        512,
+        747
+      ],
+      "amp": 0,
+      "speed": 0.8,
+      "phase": 0
+    },
+    {
+      "id": "shell",
+      "file": "shell.png",
+      "order": 1,
+      "maskColor": [
+        66,
+        118,
+        245
+      ],
+      "motion": "bob",
+      "pivot": [
+        699,
+        528
+      ],
+      "amp": 1,
+      "speed": 0.65,
+      "phase": 0
+    },
+    {
+      "id": "head-01",
+      "file": "head-01.png",
+      "order": 2,
+      "maskColor": [
+        170,
+        245,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        405,
+        437
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 0.75,
+      "eye": [
+        326,
+        366
+      ]
+    },
+    {
+      "id": "crest-fringe",
+      "file": "crest-fringe.png",
+      "order": 3,
+      "maskColor": [
+        245,
+        66,
+        223
+      ],
+      "motion": "sway",
+      "pivot": [
+        356,
+        256
+      ],
+      "amp": 2,
+      "speed": 0.84,
+      "phase": 0.4
+    },
+    {
+      "id": "dish-water",
+      "file": "dish-water.png",
+      "order": 4,
+      "maskColor": [
+        66,
+        245,
+        215
+      ],
+      "motion": "flicker",
+      "pivot": [
+        383,
+        192
+      ],
+      "amp": 1,
+      "speed": 3.6,
+      "phase": 0
+    }
+  ]
+}

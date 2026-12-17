@@ -1,0 +1,101 @@
+{
+  "species": "garuda",
+  "stage": 3,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 0,
+      "maskColor": [
+        245,
+        66,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        512,
+        747
+      ],
+      "amp": 0,
+      "speed": 0.8,
+      "phase": 0
+    },
+    {
+      "id": "tail-01",
+      "file": "tail-01.png",
+      "order": 1,
+      "maskColor": [
+        66,
+        118,
+        245
+      ],
+      "motion": "hang",
+      "pivot": [
+        545,
+        759
+      ],
+      "amp": 2,
+      "speed": 0.8,
+      "phase": 0
+    },
+    {
+      "id": "wing-01",
+      "file": "wing-01.png",
+      "order": 2,
+      "maskColor": [
+        170,
+        245,
+        66
+      ],
+      "motion": "flap",
+      "pivot": [
+        334,
+        448
+      ],
+      "amp": 1,
+      "speed": 1,
+      "phase": 0.24
+    },
+    {
+      "id": "wing-02",
+      "file": "wing-02.png",
+      "order": 3,
+      "maskColor": [
+        245,
+        66,
+        223
+      ],
+      "motion": "flap",
+      "pivot": [
+        547,
+        444
+      ],
+      "amp": 1,
+      "speed": 1,
+      "phase": 0.48
+    },
+    {
+      "id": "head-01",
+      "file": "head-01.png",
+      "order": 4,
+      "maskColor": [
+        66,
+        245,
+        215
+      ],
+      "motion": "bob",
+      "pivot": [
+        469,
+        410
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 0.75,
+      "eye": [
+        448,
+        328
+      ]
+    }
+  ]
+}

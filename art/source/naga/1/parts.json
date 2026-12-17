@@ -1,0 +1,65 @@
+{
+  "species": "naga",
+  "stage": 1,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 0,
+      "maskColor": [
+        245,
+        66,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        512,
+        747
+      ],
+      "amp": 0,
+      "speed": 0.8,
+      "phase": 0
+    },
+    {
+      "id": "head-01",
+      "file": "head-01.png",
+      "order": 1,
+      "maskColor": [
+        66,
+        118,
+        245
+      ],
+      "motion": "bob",
+      "pivot": [
+        321,
+        591
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 0.75,
+      "eye": [
+        313,
+        297
+      ]
+    },
+    {
+      "id": "tail-01",
+      "file": "tail-01.png",
+      "order": 2,
+      "maskColor": [
+        170,
+        245,
+        66
+      ],
+      "motion": "sway",
+      "pivot": [
+        721,
+        719
+      ],
+      "amp": 2,
+      "speed": 0.84,
+      "phase": 0.4
+    }
+  ]
+}

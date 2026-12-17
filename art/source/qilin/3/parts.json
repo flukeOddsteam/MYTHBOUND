@@ -1,0 +1,101 @@
+{
+  "species": "qilin",
+  "stage": 3,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 0,
+      "maskColor": [
+        245,
+        66,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        512,
+        747
+      ],
+      "amp": 0,
+      "speed": 0.8,
+      "phase": 0
+    },
+    {
+      "id": "tail-01",
+      "file": "tail-01.png",
+      "order": 1,
+      "maskColor": [
+        66,
+        118,
+        245
+      ],
+      "motion": "sway",
+      "pivot": [
+        691,
+        634
+      ],
+      "amp": 2,
+      "speed": 0.84,
+      "phase": 0.4
+    },
+    {
+      "id": "mane",
+      "file": "mane.png",
+      "order": 2,
+      "maskColor": [
+        170,
+        245,
+        66
+      ],
+      "motion": "flicker",
+      "pivot": [
+        427,
+        462
+      ],
+      "amp": 1,
+      "speed": 3.6,
+      "phase": 0
+    },
+    {
+      "id": "head-01",
+      "file": "head-01.png",
+      "order": 3,
+      "maskColor": [
+        245,
+        66,
+        223
+      ],
+      "motion": "bob",
+      "pivot": [
+        349,
+        452
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 0.75,
+      "eye": [
+        307,
+        338
+      ]
+    },
+    {
+      "id": "whisker-01",
+      "file": "whisker-01.png",
+      "order": 4,
+      "maskColor": [
+        66,
+        245,
+        215
+      ],
+      "motion": "hang",
+      "pivot": [
+        215,
+        368
+      ],
+      "amp": 2,
+      "speed": 0.8,
+      "phase": 0
+    }
+  ]
+}

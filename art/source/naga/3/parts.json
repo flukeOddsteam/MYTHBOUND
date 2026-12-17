@@ -1,0 +1,197 @@
+{
+  "species": "naga",
+  "stage": 3,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 0,
+      "maskColor": [
+        245,
+        66,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        512,
+        747
+      ],
+      "amp": 0,
+      "speed": 0.8,
+      "phase": 0
+    },
+    {
+      "id": "head-01",
+      "file": "head-01.png",
+      "order": 1,
+      "maskColor": [
+        66,
+        118,
+        245
+      ],
+      "motion": "bob",
+      "pivot": [
+        291,
+        672
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 0.75,
+      "eye": [
+        100,
+        490
+      ]
+    },
+    {
+      "id": "head-02",
+      "file": "head-02.png",
+      "order": 2,
+      "maskColor": [
+        170,
+        245,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        327,
+        678
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 1.5,
+      "eye": [
+        160,
+        403
+      ]
+    },
+    {
+      "id": "head-03",
+      "file": "head-03.png",
+      "order": 3,
+      "maskColor": [
+        245,
+        66,
+        223
+      ],
+      "motion": "bob",
+      "pivot": [
+        348,
+        678
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 2.25,
+      "eye": [
+        264,
+        350
+      ]
+    },
+    {
+      "id": "head-04",
+      "file": "head-04.png",
+      "order": 4,
+      "maskColor": [
+        66,
+        245,
+        215
+      ],
+      "motion": "bob",
+      "pivot": [
+        372,
+        668
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 3.0,
+      "eye": [
+        391,
+        278
+      ]
+    },
+    {
+      "id": "head-05",
+      "file": "head-05.png",
+      "order": 5,
+      "maskColor": [
+        245,
+        163,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        427,
+        672
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 3.75,
+      "eye": [
+        556,
+        331
+      ]
+    },
+    {
+      "id": "head-06",
+      "file": "head-06.png",
+      "order": 6,
+      "maskColor": [
+        110,
+        66,
+        245
+      ],
+      "motion": "bob",
+      "pivot": [
+        471,
+        678
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 4.5,
+      "eye": [
+        677,
+        384
+      ]
+    },
+    {
+      "id": "head-07",
+      "file": "head-07.png",
+      "order": 7,
+      "maskColor": [
+        74,
+        245,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        520,
+        676
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 5.25,
+      "eye": [
+        781,
+        460
+      ]
+    },
+    {
+      "id": "tail-01",
+      "file": "tail-01.png",
+      "order": 8,
+      "maskColor": [
+        245,
+        66,
+        126
+      ],
+      "motion": "sway",
+      "pivot": [
+        815,
+        759
+      ],
+      "amp": 2,
+      "speed": 0.84,
+      "phase": 0.4
+    }
+  ]
+}
