@@ -1,0 +1,80 @@
+{
+  "species": "kitsune",
+  "stage": 1,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "tail-01",
+      "file": "tail-01.png",
+      "order": 0,
+      "maskColor": [
+        242,
+        63,
+        63
+      ],
+      "motion": "sway",
+      "pivot": [
+        508,
+        519
+      ],
+      "amp": 2,
+      "speed": 1.3,
+      "phase": 0.0
+    },
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 1,
+      "maskColor": [
+        63,
+        115,
+        242
+      ],
+      "motion": "bob",
+      "pivot": [
+        400,
+        680
+      ],
+      "amp": 1,
+      "speed": 1.1,
+      "phase": 0
+    },
+    {
+      "id": "head",
+      "file": "head.png",
+      "order": 2,
+      "maskColor": [
+        168,
+        242,
+        63
+      ],
+      "motion": "bob",
+      "pivot": [
+        272,
+        408
+      ],
+      "amp": 1,
+      "speed": 1.1,
+      "phase": 0
+    },
+    {
+      "id": "eyes-open",
+      "file": "eyes-open.png",
+      "order": 3,
+      "maskColor": [
+        242,
+        63,
+        220
+      ],
+      "motion": "blink",
+      "pivot": [
+        240,
+        300
+      ],
+      "amp": 1,
+      "speed": 0.22,
+      "phase": 0,
+      "alternate": "eyes-closed"
+    }
+  ]
+}
