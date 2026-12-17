@@ -2,6 +2,10 @@
 
 An original folklore creature RPG in development. The first reviewable feature is the Kitsune painted pixel art pilot; the game systems are future milestones.
 
+## Open on your phone
+
+The first deployment runs after this workflow reaches `main`. [Kitsune pilot on GitHub Pages](https://flukeoddsteam.github.io/MYTHBOUND/)
+
 ## Run locally
 
 Use Node.js 24 or newer.

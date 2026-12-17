@@ -1,6 +1,6 @@
 :root {font-family:Inter,"Noto Sans Thai","Thonburi",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#eee7d7;background:#101820;font-synthesis:none}
 * {box-sizing:border-box}
-body {margin:0;min-width:340px;background:radial-gradient(ellipse at 45% 0%,#25343d,#141f28 45%,#101820 90%);min-height:100vh}
+body {margin:0;background:radial-gradient(ellipse at 45% 0%,#25343d,#141f28 45%,#101820 90%);min-height:100vh}
 button,input {font:inherit}
 button,a {cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible {outline:2px solid #8bd0b2;outline-offset:3px}
@@ -51,7 +51,7 @@ footer {justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 0 0;co
 a {color:#d8bc83}
 .error {color:#ffb39c;padding:10px}
 @media(max-width:1320px) {
-  .compare {grid-template-columns:repeat(2,minmax(calc(var(--zoom) + 2px),1fr));overflow-x:auto}
+  .compare {grid-template-columns:repeat(2,minmax(0,1fr))}
   .well {height:calc(var(--zoom) + 12px)}
 }
 @media(max-width:580px) {
@@ -60,4 +60,14 @@ a {color:#d8bc83}
   .brand {font-size:17px}
   .study {padding:10px}
   .sample-label {font-size:10px}
+  .sample:not(.enlarged) .well {height:148px}
+  .sample.enlarged {grid-column:1 / -1}
+  .toolbar {align-items:stretch}
+  .tools-left {flex-wrap:wrap}
+  .action, .langs button, input[type=range], .toggle, footer a {min-height:44px}
+  .action, .langs button, .toggle, footer a {min-width:44px}
+  .toggle, footer a {display:inline-flex;align-items:center}
+  .brand {min-height:44px}
 }
+
+.audit-report {overflow-wrap:anywhere;padding:0 14px}

@@ -3,6 +3,11 @@
 - Added the three Kitsune painted forms, aligned parts, flat masks and motion manifests.
 - Added a shared OKLab palette converter, battle and follower atlases, integer pixel animation and a review page.
 - Kept the code drawn sprite studio at `/legacy.html` and added PR CI.
+- Added a GitHub Pages workflow for pushes to `main`, base-aware asset and navigation URLs, and a phone layout with 44 px touch targets and integer canvas zoom.
+
+## Phone preview
+
+The first deployment runs after this workflow reaches `main`. [Kitsune pilot on GitHub Pages](https://flukeoddsteam.github.io/MYTHBOUND/)
 
 ## Run
 

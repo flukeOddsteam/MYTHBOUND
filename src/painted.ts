@@ -11,14 +11,14 @@ interface Atlas {
   parts:Part[];alternate:Rect;flameColors?:{deepBlue:[number,number,number];brightBlue:[number,number,number]};
 }
 export interface PaintedSprite {meta:Atlas;image:HTMLImageElement;flicker:HTMLCanvasElement}
-const base='/sprites/kitsune';
+export const kitsuneAssetBase = import.meta.env.BASE_URL + 'sprites/kitsune';
 function loadImage(url:string):Promise<HTMLImageElement> {
   return new Promise((resolve,reject)=>{
     const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Cannot load '+url));img.src=url;
   });
 }
 export async function loadSprite(stage:number,mode:'battle'|'follower'='battle'):Promise<PaintedSprite> {
-  const path=base+'/'+stage+'/'+mode;
+  const path=kitsuneAssetBase+'/'+stage+'/'+mode;
   const [response,image]=await Promise.all([fetch(path+'.json'),loadImage(path+'.png')]);
   if(!response.ok) throw Error('Cannot load '+path+'.json');
   const meta=await response.json() as Atlas;

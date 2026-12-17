@@ -73,6 +73,9 @@ dialog p {line-height:1.6;margin-bottom:14px;color:#c2cdcc}
   .hero {padding-top:24px}
 }
 @media(max-width:500px) {
-  .brand {font-size:18px}.emblem {width:28px;height:28px}
+  .brand {font-size:18px}.emblem {width:24px;height:24px}
+  .language button, .live, .controls select, .controls input[type=range], .inspect, .close {
+    min-height:44px;min-width:44px;
+  }
   .lab-title h2 {font-size:17px}.controls {gap:10px}
 }
