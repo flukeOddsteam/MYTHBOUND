@@ -199,7 +199,8 @@
       ],
       "amp": 2,
       "speed": 1.8,
-      "phase": 0.0
+      "phase": 0.0,
+      "flickerHz": 8
     },
     {
       "id": "aura-2",
@@ -235,7 +236,8 @@
       ],
       "amp": 2,
       "speed": 1.8,
-      "phase": 2.1
+      "phase": 2.1,
+      "flickerHz": 8
     },
     {
       "id": "aura-3",
@@ -271,7 +273,8 @@
       ],
       "amp": 2,
       "speed": 1.8,
-      "phase": 4.2
+      "phase": 4.2,
+      "flickerHz": 8
     },
     {
       "id": "body",
@@ -320,13 +323,27 @@
       ],
       "motion": "blink",
       "pivot": [
-        240,
-        300
+        199,
+        280
       ],
       "amp": 1,
       "speed": 0.22,
       "phase": 0,
-      "alternate": "eyes-closed"
+      "alternate": "eyes-closed",
+      "face": {
+        "farEye": [
+          131,
+          279
+        ],
+        "nose": [
+          113,
+          317
+        ],
+        "cheek": [
+          243,
+          328
+        ]
+      }
     }
   ]
 }

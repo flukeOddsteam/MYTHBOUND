@@ -19,7 +19,12 @@ const strings={
 type Lang=keyof typeof strings;
 const params=new URLSearchParams(location.search);
 const zoom=params.get('zoom')==='3'?3:4;
-document.documentElement.style.setProperty('--zoom',String(zoom*64)+'px');
+function sizeCanvases() {
+  const size = sprites[0]?.meta.size ?? 96;
+  document.documentElement.style.setProperty('--native', size + 'px');
+  document.documentElement.style.setProperty('--zoom', size * zoom + 'px');
+  canvases.flat().forEach(canvas => { canvas.width = canvas.height = size; });
+}
 let lang:Lang=params.get('lang')==='en'?'en':'th', playing=true, fallback=false, strength=65;
 let t=1.35,last=0,paintAt=0,evolution=-1;
 if(params.has('capture')) playing=false;
@@ -39,9 +44,9 @@ function ui() {
     '<section class="study"><div class="study-title"><span class="num">0'+stage+'</span><h3>'+l.stage+' '+stage+'</h3><span class="tail-count">'+[1,3,9][i]+' '+l.tails+'</span></div>'+
     '<div class="compare">'+
     '<div class="sample"><div class="sample-label">'+l.source+'</div><div class="well"><img src="/sprites/kitsune/'+stage+'/source.png" alt="'+l.source+' '+stage+'"></div></div>'+
-    '<div class="sample small"><div class="sample-label">'+l.native+'</div><div class="well"><canvas width="64" height="64" data-kind="native"></canvas></div></div>'+
-    '<div class="sample"><div class="sample-label">'+(zoom===4?l.zoom:(lang==='th'?'พิกเซล · 3×':'Pixel · 3×'))+'</div><div class="well"><canvas class="zoom" width="64" height="64" data-kind="zoom"></canvas></div></div>'+
-    '<div class="sample"><div class="sample-label">'+l.live+' <i class="dot"></i></div><div class="well"><canvas class="zoom" width="64" height="64" data-kind="live"></canvas></div></div>'+
+    '<div class="sample small"><div class="sample-label">'+l.native+'</div><div class="well"><canvas data-kind="native"></canvas></div></div>'+
+    '<div class="sample"><div class="sample-label">'+(zoom===4?l.zoom:(lang==='th'?'พิกเซล · 3×':'Pixel · 3×'))+'</div><div class="well"><canvas class="zoom" data-kind="zoom"></canvas></div></div>'+
+    '<div class="sample"><div class="sample-label">'+l.live+' <i class="dot"></i></div><div class="well"><canvas class="zoom" data-kind="live"></canvas></div></div>'+
     '</div></section>'
   ).join('')+'</div><footer><span>MYTHBOUND / ART LAB · '+l.shared+' · '+l.integer+'</span><a href="/legacy.html">'+l.legacy+' ↗</a><span id="audit"></span></footer></main>';
   document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang as Lang;ui();});
@@ -54,6 +59,7 @@ function ui() {
   document.querySelector<HTMLInputElement>('#fallback')!.onchange=e=>{fallback=(e.target as HTMLInputElement).checked;paint();};
   canvases.length=0;
   document.querySelectorAll('.study').forEach(s=>canvases.push(Array.from(s.querySelectorAll('canvas'))));
+  sizeCanvases();
   paint();
 }
 function paint() {
@@ -63,7 +69,9 @@ function paint() {
       const c=canvas.getContext('2d')!;c.imageSmoothingEnabled=false;
       if(j<2) renderPainted(c,sprites[i],0,0,false);
       else if(fallback) {
-        c.clearRect(0,0,64,64);c.save();c.translate(64,0);c.scale(-1,1);
+        c.clearRect(0,0,canvas.width,canvas.height);c.save();
+        const offset = Math.floor((canvas.width - 64) / 2);
+        c.translate(offset + 64,offset);c.scale(-1,1);
         drawLayers(c,legacy,0,0,t,0,strength/100);c.restore();
       } else if(i===2&&evolution>=0) {
         const step=Math.min(1,Math.floor((evolution%3)/3*16)/16);
@@ -88,7 +96,7 @@ function loop(ms:number) {
 }
 ui();
 Promise.all([1,2,3].map(stage=>loadSprite(stage))).then(async s=>{
-  sprites=s;paint();
+  sprites=s;sizeCanvases();paint();
   if(params.has('audit')) {
     const followers=await Promise.all([1,2,3].map(stage=>loadSprite(stage,'follower')));
     const report=auditSprites([...s,...followers]);

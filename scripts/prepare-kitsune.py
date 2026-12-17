@@ -97,7 +97,7 @@ def save(stage):
     parts.append(('body',cut(src,select(1)),{'motion':'bob','pivot':pts([(500,850)])[0],'amp':1,'speed':1.1,'phase':0}))
     parts.append(('head',cut(src,select(2)),{'motion':'bob','pivot':pts([(340,510)])[0],'amp':1,'speed':1.1,'phase':0}))
     openeye=cut(src,select(3))
-    parts.append(('eyes-open',openeye,{'motion':'blink','pivot':pts([(300,375)])[0],'amp':1,'speed':.22,'phase':0,'alternate':'eyes-closed'}))
+    parts.append(('eyes-open',openeye,{'motion':'blink','pivot':(199,280),'face':{'farEye':(131,279),'nose':(113,317),'cheek':(243,328)},'amp':1,'speed':.22,'phase':0,'alternate':'eyes-closed'}))
     # Closed eye painting covers the same footprint as the open eye layer.
     closed=Image.new('RGBA',(S,S))
     cd=ImageDraw.Draw(closed)
@@ -121,7 +121,7 @@ def save(stage):
             aura=Image.new('RGBA',(S,S),(55,200,225,0))
             aura.putalpha(layer.getchannel('A').filter(ImageFilter.GaussianBlur(7)).point(lambda v:min(110,v)))
             effects.append((f'aura-{i+1}',aura,{'motion':'flicker','pivot':(round(x*.8+26),round(y*.8+40)),'amp':1,'speed':5,'phase':i}))
-            effects.append((f'foxfire-{i+1}',layer,{'motion':'orbit','pivot':(round(x*.8+26),round(y*.8+40)),'amp':2,'speed':1.8,'phase':i*2.1}))
+            effects.append((f'foxfire-{i+1}',layer,{'motion':'orbit','pivot':(round(x*.8+26),round(y*.8+40)),'amp':2,'speed':1.8,'phase':i*2.1,'flickerHz':8}))
     parts=parts[:-(3)]+effects+parts[-3:]
     folder=ROOT/f'art/source/kitsune/{stage}';folder.mkdir(parents=True,exist_ok=True)
     composite=Image.new('RGBA',(S,S))

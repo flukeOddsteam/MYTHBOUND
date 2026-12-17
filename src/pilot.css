@@ -5,14 +5,14 @@ button,input {font:inherit}
 button,a {cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible {outline:2px solid #8bd0b2;outline-offset:3px}
 header {height:66px;background:#121c25;border-bottom:1px solid #34434b}
-.head {max-width:1360px;margin:auto;height:100%;padding:0 30px;display:flex;align-items:center;justify-content:space-between}
+.head {max-width:1580px;margin:auto;height:100%;padding:0 30px;display:flex;align-items:center;justify-content:space-between}
 .brand {font:700 22px Georgia,serif;letter-spacing:.07em;color:#eac98d;text-decoration:none;display:flex;gap:10px;align-items:center}
 .head-right,.langs,.hero-line,.tools-left,.study-title,footer {display:flex;align-items:center}
 .head-right {gap:18px;color:#a3b2b7;font-size:13px}
 .langs {border:1px solid #38474f;background:#1d2932;border-radius:7px;padding:3px;gap:2px}
 .langs button {background:transparent;color:#a9b7bb;border:0;border-radius:4px;padding:5px 10px;font-size:12px}
 .langs .active {background:#35423c;color:#f0d49e}
-main {max-width:1360px;margin:0 auto;padding:0 30px 25px}
+main {max-width:1580px;margin:0 auto;padding:0 30px 25px}
 .intro {padding:30px 0 22px}
 .kicker {display:flex;align-items:center;gap:9px;color:#dfb879;font-size:10px;font-weight:750;letter-spacing:.19em}
 .kicker i {width:23px;height:2px;background:#dfb879}
@@ -38,21 +38,21 @@ input[type=checkbox] {accent-color:#83c9ab}
 .num {font:600 11px ui-monospace,monospace;color:#eac68a;background:#332e27;border:1px solid #65563f;border-radius:4px;padding:4px 6px}
 h3 {font-size:18px;font-weight:680;color:#f1e5c9}
 .tail-count {font-size:10px;padding:3px 8px;background:#24333a;border-color:#3a5052;color:#a7c9ba}
-.compare {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.compare {display:grid;grid-template-columns:minmax(220px,1fr) minmax(112px,.5fr) repeat(2,minmax(calc(var(--zoom) + 2px),1fr));gap:10px}
 .sample {min-width:0}
 .sample-label {height:23px;display:flex;align-items:center;gap:7px;color:#a9b8bc;font-size:12px;font-weight:650}
 .dot {height:7px;width:7px;background:#81d5a9;border-radius:50%;box-shadow:0 0 7px #81d5a966}
-.well {height:270px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #35444c;border-radius:6px;
+.well {height:calc(var(--zoom) + 12px);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #35444c;border-radius:6px;
 background-color:#14202a;background-image:linear-gradient(45deg,#1a2933 25%,transparent 25%),linear-gradient(-45deg,#1a2933 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1a2933 75%),linear-gradient(-45deg,transparent 75%,#1a2933 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
 .well img {width:100%;height:100%;object-fit:contain}
-canvas {image-rendering:pixelated;display:block;width:64px;height:64px;flex:none}
-canvas.zoom {width:var(--zoom,256px);height:var(--zoom,256px)}
+canvas {image-rendering:pixelated;display:block;width:var(--native);height:var(--native);flex:none}
+canvas.zoom {width:var(--zoom);height:var(--zoom)}
 footer {justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 0 0;color:#8c9ca2;font-size:11px}
 a {color:#d8bc83}
 .error {color:#ffb39c;padding:10px}
-@media(max-width:1180px) {
-  .compare {grid-template-columns:repeat(2,minmax(258px,1fr));overflow-x:auto}
-  .well {height:270px}
+@media(max-width:1320px) {
+  .compare {grid-template-columns:repeat(2,minmax(calc(var(--zoom) + 2px),1fr));overflow-x:auto}
+  .well {height:calc(var(--zoom) + 12px)}
 }
 @media(max-width:580px) {
   .head,main {padding-left:14px;padding-right:14px}

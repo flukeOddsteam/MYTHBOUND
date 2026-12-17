@@ -1,19 +1,18 @@
+import { cleanIslands, fireStamp, paintFace, scalePoint, ink, iris, white, deepBlue, brightBlue, type RGB, type Raster, type Face } from './pixel-polish.ts';
 import { PNG } from 'pngjs';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
-type RGB = [number,number,number];
 type Lab = [number,number,number];
 type Motion = 'sway'|'hang'|'bob'|'flap'|'flicker'|'orbit'|'blink';
 interface Part {
   id:string; file:string; order:number; pivot:[number,number]; motion:Motion;
-  amp:number; speed:number; phase:number; alternate?:string; maskColor?:RGB;
+  amp:number; speed:number; phase:number; alternate?:string; maskColor?:RGB; face?:Face; flickerHz?:number;
 }
 interface Manifest { species:string; stage:number; canvas:number; parts:Part[] }
-interface Raster { size:number; data:Uint8Array }
 const root=resolve(import.meta.dirname,'..');
 const args=process.argv.slice(2);
-const battleSize=Number(args.find(a=>a.startsWith('--size='))?.split('=')[1]??64);
+const battleSize=Number(args.find(a=>a.startsWith('--size='))?.split('=')[1]??96);
 if(![64,96].includes(battleSize)) throw Error('Use --size=64 or --size=96');
 const maskInput=args.includes('--input=mask');
 function read(path:string):PNG {return PNG.sync.read(readFileSync(path));}
@@ -107,35 +106,82 @@ function palette(rasters:Raster[],k=24):RGB[] {
     return best.rgb;
   });
 }
-function quantize(r:Raster,colors:RGB[],lower:Raster[]):Raster {
-  const n=r.size,out=r.data.slice(), labs=colors.map(lab);
-  const cache=new Map<number,number>();
-  for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
-    const i=(y*n+x)*4;if(!out[i+3]) continue;
-    const key=out[i]<<16|out[i+1]<<8|out[i+2];
-    let index=cache.get(key);
-    if(index===undefined) {index=nearest(lab([out[i],out[i+1],out[i+2]]),labs);cache.set(key,index);}
-    const col=colors[index];
-    const neighbor=(xx:number,yy:number)=>xx>=0&&yy>=0&&xx<n&&yy<n&&!!r.data[(yy*n+xx)*4+3];
-    const edge=!neighbor(x+1,y)||!neighbor(x,y+1);
-    const overlap=lower.some(l=>!!l.data[i+3]);
-    if(edge||overlap) {
-      // Darken and cool selectively, then map back to the shared palette.
-      const cool:RGB=[Math.max(0,col[0]*.78),Math.max(0,col[1]*.82),Math.min(255,col[2]*.9+9)];
-      const darker=nearest(lab(cool),labs);
-      if(darker!==index) index=darker;
-    }
-    out.set(colors[index],i);
+function quantize(raster: Raster, colors: RGB[]): Raster {
+  const labs = colors.map(lab);
+  const data = raster.data.slice();
+  for (let i = 0; i < data.length; i += 4) {
+    if (!data[i + 3]) continue;
+    data.set(colors[nearest(lab([data[i], data[i + 1], data[i + 2]]), labs)], i);
   }
-  return {size:n,data:out};
+  return { size: raster.size, data };
 }
+
+function shadeMap(colors: RGB[], drop: number) {
+  const labs = colors.map(lab);
+  return new Map(colors.map((color, i) => {
+    const [light, a, b] = labs[i];
+    const target: Lab = [light - drop, a * .85, b * .72 - .012];
+    const candidates = labs.map((value, index) => ({ value, index }))
+      .filter(({ value }) => value[0] < light - .025 && value[2] <= b + .008);
+    const shade = candidates.reduce((best, candidate) =>
+      dist(candidate.value, target) < dist(best.value, target) ? candidate : best,
+      { value: labs[i], index: i });
+    return [color.join(','), colors[shade.index]];
+  }));
+}
+
+function addOutlines(parts: Part[], layers: Raster[], colors: RGB[], stage: number) {
+  const depthShade = shadeMap(colors, .105);
+  const edgeShade = shadeMap(colors, .19);
+  const tailCount = parts.filter(part => part.id.startsWith('tail-')).length;
+  for (const [order, part] of parts.entries()) {
+    const isTail = part.id.startsWith('tail-');
+    if (!isTail && part.id !== 'body' && part.id !== 'head') continue;
+    const { size, data } = layers[order];
+    const lower = layers.slice(0, order).filter((_, i) =>
+      /^tail-|^body$|^head$/.test(parts[i].id));
+    const occupied = (x: number, y: number) =>
+      x >= 0 && y >= 0 && x < size && y < size && data[(y * size + x) * 4 + 3] === 255;
+    const behind = (x: number, y: number) =>
+      x >= 0 && y >= 0 && x < size && y < size && lower.some(r => r.data[(y * size + x) * 4 + 3]);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      if (!occupied(x, y)) continue;
+      const i = (y * size + x) * 4;
+      const boundary = [[x - 1, y], [x, y - 1], [x + 1, y], [x, y + 1]]
+        .filter(([nx, ny]) => !occupied(nx, ny));
+      const seam = boundary.some(([nx, ny]) => behind(nx, ny) || behind(x, y));
+      const shadowEdge = !occupied(x + 1, y) || !occupied(x, y + 1);
+      let color: RGB = [data[i], data[i + 1], data[i + 2]];
+      if (stage === 3 && isTail && order < tailCount - 3) {
+        color = depthShade.get(color.join(','))!;
+      }
+      if (seam || shadowEdge) color = edgeShade.get(color.join(','))!;
+      data.set(color, i);
+    }
+  }
+}
+
 function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[],size:number,mode:string) {
-  const rasters=raw.map(p=>area(p,size));
-  const processed=rasters.map((r,i)=>quantize(r,colors,rasters.slice(0,i)));
+  const processed = raw.map(p => quantize(area(p, size), colors));
+  processed.forEach(cleanIslands);
+  addOutlines(parts, processed, colors, stage);
+  const closedRaster = quantize(area(closed, size), colors);
+  const eye = parts.findIndex(part => part.face);
+  const head = parts.findIndex(part => part.id === 'head');
+  if (eye >= 0 && head >= 0) {
+    const labColors = colors.map(lab);
+    const local = (rgb: RGB) => colors[nearest(lab(rgb), labColors)];
+    paintFace(processed[eye], closedRaster, processed[head], parts[eye].pivot,
+      parts[eye].face!, local([249, 225, 200]), local([190, 53, 42]));
+  }
+  parts.forEach((part, i) => {
+    if (part.flickerHz && part.motion === 'orbit') processed[i] = fireStamp(size, part.pivot);
+  });
   // Extend lower layers under their neighbors by two pixels. This hidden bleed
   // prevents cracks when independently animated parts move apart.
   const originals=processed.map(r=>r.data.slice());
   for(let k=0;k<processed.length;k++) {
+    if (!/^tail-|^body$/.test(parts[k].id)) continue;
     const dest=processed[k].data, src=originals[k];
     for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
       const i=(y*size+x)*4;
@@ -150,7 +196,6 @@ function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[]
         }
     }
   }
-  const closedRaster=quantize(area(closed,size),colors,[]);
   const slots=processed.length+1,columns=8,rows=Math.ceil(slots/columns);
   const atlas=new PNG({width:columns*size,height:rows*size});
   function place(r:Raster,slot:number) {
@@ -163,7 +208,8 @@ function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[]
   }
   const entries=parts.map((p,i)=>({
     id:p.id,rect:place(processed[i],i),order:p.order,motion:p.motion,
-    pivot:p.pivot.map(v=>Math.round(v/1024*size)),amp:p.amp,speed:p.speed,phase:p.phase,
+    pivot:scalePoint(p.pivot,size),amp:p.amp,speed:p.speed,phase:p.phase,
+    ...(p.flickerHz ? { flickerHz:p.flickerHz } : {}),
     ...(p.alternate?{alternate:slots-1}:{})
   }));
   const alternate=place(closedRaster,slots-1);
@@ -171,7 +217,7 @@ function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[]
   mkdirSync(folder,{recursive:true});
   writeFileSync(join(folder,mode+'.png'),PNG.sync.write(atlas));
   writeFileSync(join(folder,mode+'.json'),JSON.stringify({
-    species:'kitsune',stage,size,palette:colors,parts:entries,alternate
+    species:'kitsune',stage,size,palette:colors,parts:entries,alternate,flameColors:{deepBlue,brightBlue}
   },null,2)+'\n');
 }
 const stages=[1,2,3].map(stage=>{
@@ -183,7 +229,8 @@ const stages=[1,2,3].map(stage=>{
   const closed=read(join(folder,'eyes-closed.png'));
   return {stage,folder,parts,raw,closed};
 });
-const colors=palette(stages.flatMap(s=>[...s.raw,s.closed].map(p=>area(p,battleSize))));
+const detailColors = [ink, white, iris, deepBlue, brightBlue];
+const colors = [...palette(stages.flatMap(s=>[...s.raw,s.closed].map(p=>area(p,battleSize))), 24 - detailColors.length), ...detailColors];
 for(const s of stages) {
   exportAtlas(s.stage,s.parts,s.raw,s.closed,colors,battleSize,'battle');
   exportAtlas(s.stage,s.parts,s.raw,s.closed,colors,32,'follower');

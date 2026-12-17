@@ -19,12 +19,12 @@ Open the Vite URL. Thai is the default; use **EN** for English. The review compa
 
 ```sh
 npm run pixelize
-npm run pixelize -- --size=96
+npm run pixelize -- --size=64
 npm run pixelize -- --input=mask
 npm run build
 ```
 
-The converter defaults to 64 px battle atlases and also exports 32 px follower atlases. It uses area sampling, a single 24 color OKLab k-means palette across all stages, hard alpha, isolated pixel cleanup and selective outlines. Atlas metadata carries layer order, pivots and motion parameters. Lower layers extend under upper layers to reduce gaps during motion. Generated atlases live in `public/sprites/` and are committed for review.
+The converter defaults to 96 px battle atlases and also exports 32 px follower atlases. It uses area sampling, a single 24 color OKLab k-means palette across all stages, hard alpha, isolated pixel cleanup and 1 px selective outlines. The final form has shaded rear tails and darker overlap seams. A post-process stamps hand-drawn facial details and three 3×5 foxfire flames. Atlas metadata carries layer order, pivots and motion parameters. Lower layers extend under upper layers to reduce gaps during motion. Generated atlases live in `public/sprites/` and are committed for review.
 
 The runtime draws nearest neighbor pixels with integer destinations. Blink uses the closed eye alternate; wind drives sway and hang, with separate bob, flap, flicker and orbit recipes. Evolution reveals new parts in 4×4 Bayer steps.
 
