@@ -1,13 +1,13 @@
-import { cleanIslands, fireStamp, paintFace, scalePoint, ink, iris, white, deepBlue, brightBlue, type RGB, type Raster, type Face } from './pixel-polish.ts';
+import { cleanIslands, fireStamp, paintFace, scalePoint, deepBlue, brightBlue, paintCreatureEye, type RGB, type Raster, type Face } from './pixel-polish.ts';
 import { PNG } from 'pngjs';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
 type Lab = [number,number,number];
 type Motion = 'sway'|'hang'|'bob'|'flap'|'flicker'|'orbit'|'blink';
 interface Part {
   id:string; file:string; order:number; pivot:[number,number]; motion:Motion;
-  amp:number; speed:number; phase:number; alternate?:string; maskColor?:RGB; face?:Face; flickerHz?:number;
+  amp:number; speed:number; phase:number; alternate?:string; maskColor?:RGB; face?:Face; eye?:[number,number]; flickerHz?:number;
 }
 interface Manifest { species:string; stage:number; canvas:number; parts:Part[] }
 const root=resolve(import.meta.dirname,'..');
@@ -69,7 +69,7 @@ function nearest(v:Lab,centers:Lab[]) {
   for(let i=0;i<centers.length;i++) {const d=dist(v,centers[i]);if(d<score){score=d;best=i;}}
   return best;
 }
-function palette(rasters:Raster[],k=24):RGB[] {
+function palette(rasters:Raster[],k:number, fixed:RGB[]):RGB[] {
   const histogram=new Map<number,number>();
   for(const r of rasters) for(let i=0;i<r.data.length;i+=4) if(r.data[i+3]) {
     const key=(r.data[i]>>3)<<10|(r.data[i+1]>>3)<<5|(r.data[i+2]>>3);
@@ -80,8 +80,8 @@ function palette(rasters:Raster[],k=24):RGB[] {
     return {rgb,lab:lab(rgb),weight};
   }).sort((a,b)=>b.weight-a.weight);
   if(!samples.length) throw Error('No opaque pixels');
-  const centers:Lab[]=[samples[0].lab];
-  while(centers.length<Math.min(k,samples.length)) {
+  const centers:Lab[]=fixed.map(lab);
+  while(centers.length<Math.min(k,fixed.length+samples.length)) {
     let best=samples[0],score=-1;
     for(const s of samples) {
       const d=Math.min(...centers.map(c=>dist(s.lab,c)))*Math.sqrt(s.weight);
@@ -96,11 +96,12 @@ function palette(rasters:Raster[],k=24):RGB[] {
       for(let j=0;j<3;j++) sum[j]+=s.lab[j]*s.weight;
       sum[3]+=s.weight;
     }
-    for(let i=0;i<centers.length;i++) if(sums[i][3])
+    for(let i=fixed.length;i<centers.length;i++) if(sums[i][3])
       centers[i]=[sums[i][0]/sums[i][3],sums[i][1]/sums[i][3],sums[i][2]/sums[i][3]];
   }
   // Use the closest observed RGB sample for each centroid (no out of gamut colors).
-  return centers.map(c=>{
+  return centers.map((c,i)=>{
+    if (i < fixed.length) return fixed[i];
     let best=samples[0],score=Infinity;
     for(const s of samples) {const d=dist(c,s.lab);if(d<score){score=d;best=s;}}
     return best.rgb;
@@ -136,10 +137,10 @@ function addOutlines(parts: Part[], layers: Raster[], colors: RGB[], stage: numb
   const tailCount = parts.filter(part => part.id.startsWith('tail-')).length;
   for (const [order, part] of parts.entries()) {
     const isTail = part.id.startsWith('tail-');
-    if (!isTail && part.id !== 'body' && part.id !== 'head') continue;
+    if (!/^(tail|body|head|neck|wing|plume|mane|crest|shell|dish|whisker)/.test(part.id)) continue;
     const { size, data } = layers[order];
     const lower = layers.slice(0, order).filter((_, i) =>
-      /^tail-|^body$|^head$/.test(parts[i].id));
+      /^(tail|body|head|neck|wing|plume|mane|crest|shell)/.test(parts[i].id));
     const occupied = (x: number, y: number) =>
       x >= 0 && y >= 0 && x < size && y < size && data[(y * size + x) * 4 + 3] === 255;
     const behind = (x: number, y: number) =>
@@ -161,11 +162,12 @@ function addOutlines(parts: Part[], layers: Raster[], colors: RGB[], stage: numb
   }
 }
 
-function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[],size:number,mode:string) {
+function exportAtlas(species:string,stage:number,parts:Part[],raw:PNG[],closed:PNG|null,colors:RGB[],size:number,mode:string) {
   const processed = raw.map(p => quantize(area(p, size), colors));
   processed.forEach(cleanIslands);
   addOutlines(parts, processed, colors, stage);
-  const closedRaster = quantize(area(closed, size), colors);
+  const closedRaster = closed ? quantize(area(closed, size), colors) : {size,data:new Uint8Array(size*size*4)};
+  const eyeAlternates = new Map<number, Raster>();
   const eye = parts.findIndex(part => part.face);
   const head = parts.findIndex(part => part.id === 'head');
   if (eye >= 0 && head >= 0) {
@@ -175,13 +177,14 @@ function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[]
       parts[eye].face!, local([249, 225, 200]), local([190, 53, 42]));
   }
   parts.forEach((part, i) => {
+    if (part.eye) eyeAlternates.set(i, paintCreatureEye(processed[i], part.eye, colors));
     if (part.flickerHz && part.motion === 'orbit') processed[i] = fireStamp(size, part.pivot);
   });
   // Extend lower layers under their neighbors by two pixels. This hidden bleed
   // prevents cracks when independently animated parts move apart.
   const originals=processed.map(r=>r.data.slice());
   for(let k=0;k<processed.length;k++) {
-    if (!/^tail-|^body$/.test(parts[k].id)) continue;
+    if (!/^(tail|body|head|neck|wing|plume|mane|crest|shell)/.test(parts[k].id)) continue;
     const dest=processed[k].data, src=originals[k];
     for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
       const i=(y*size+x)*4;
@@ -196,7 +199,7 @@ function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[]
         }
     }
   }
-  const slots=processed.length+1,columns=8,rows=Math.ceil(slots/columns);
+  const columns=8, rows=Math.ceil((processed.length+1+eyeAlternates.size)/columns);
   const atlas=new PNG({width:columns*size,height:rows*size});
   function place(r:Raster,slot:number) {
     const ox=(slot%columns)*size,oy=Math.floor(slot/columns)*size;
@@ -206,34 +209,43 @@ function exportAtlas(stage:number,parts:Part[],raw:PNG[],closed:PNG,colors:RGB[]
     }
     return {x:ox,y:oy,w:size,h:size};
   }
+  let extraSlot=processed.length+1;
   const entries=parts.map((p,i)=>({
     id:p.id,rect:place(processed[i],i),order:p.order,motion:p.motion,
     pivot:scalePoint(p.pivot,size),amp:p.amp,speed:p.speed,phase:p.phase,
     ...(p.flickerHz ? { flickerHz:p.flickerHz } : {}),
-    ...(p.alternate?{alternate:slots-1}:{})
+    ...(p.alternate?{alternate:processed.length}:{}),
+    ...(eyeAlternates.has(i)?{blinkRect:place(eyeAlternates.get(i)!,extraSlot++)}:{})
   }));
-  const alternate=place(closedRaster,slots-1);
-  const folder=join(root,'public','sprites','kitsune',String(stage));
+  const alternate=place(closedRaster,processed.length);
+  const folder=join(root,'public','sprites',species,String(stage));
   mkdirSync(folder,{recursive:true});
   writeFileSync(join(folder,mode+'.png'),PNG.sync.write(atlas));
   writeFileSync(join(folder,mode+'.json'),JSON.stringify({
-    species:'kitsune',stage,size,palette:colors,parts:entries,alternate,flameColors:{deepBlue,brightBlue}
+    species,stage,size,palette:colors,parts:entries,alternate,flameColors:{deepBlue,brightBlue}
   },null,2)+'\n');
 }
-const stages=[1,2,3].map(stage=>{
-  const folder=join(root,'art','source','kitsune',String(stage));
-  const manifest=JSON.parse(readFileSync(join(folder,'parts.json'),'utf8')) as Manifest;
-  const parts=[...manifest.parts].sort((a,b)=>a.order-b.order);
-  const full=maskInput?read(join(folder,'full.png')):null,mask=maskInput?read(join(folder,'mask.png')):null;
-  const raw=parts.map(p=>maskInput?extractMask(full!,mask!,p.maskColor!):read(join(folder,p.file)));
-  const closed=read(join(folder,'eyes-closed.png'));
-  return {stage,folder,parts,raw,closed};
-});
-const detailColors = [ink, white, iris, deepBlue, brightBlue];
-const colors = [...palette(stages.flatMap(s=>[...s.raw,s.closed].map(p=>area(p,battleSize))), 24 - detailColors.length), ...detailColors];
-for(const s of stages) {
-  exportAtlas(s.stage,s.parts,s.raw,s.closed,colors,battleSize,'battle');
-  exportAtlas(s.stage,s.parts,s.raw,s.closed,colors,32,'follower');
-  copyFileSync(join(s.folder,'full.png'),join(root,'public','sprites','kitsune',String(s.stage),'source.png'));
+const sourceRoot = join(root, 'art', 'source');
+const speciesIds = readdirSync(sourceRoot, {withFileTypes:true})
+  .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+const stages = speciesIds.flatMap(species => [1, 2, 3].map(stage => {
+  const folder = join(sourceRoot, species, String(stage));
+  const manifest = JSON.parse(readFileSync(join(folder, 'parts.json'), 'utf8')) as Manifest;
+  const parts = [...manifest.parts].sort((a,b) => a.order-b.order);
+  const full = maskInput ? read(join(folder, 'full.png')) : null;
+  const mask = maskInput ? read(join(folder, 'mask.png')) : null;
+  const raw = parts.map(part => maskInput
+    ? extractMask(full!, mask!, part.maskColor!) : read(join(folder, part.file)));
+  const closed = parts.some(part => part.alternate) ? read(join(folder, 'eyes-closed.png')) : null;
+  return {species,stage,folder,parts,raw,closed};
+}));
+const original = JSON.parse(readFileSync(join(sourceRoot,'kitsune','palette.json'),'utf8')) as RGB[];
+const newSamples = stages.filter(stage => stage.species !== 'kitsune')
+  .flatMap(stage => stage.raw.map(part => area(part,96)));
+const colors = newSamples.length ? palette(newSamples,32,original) : original;
+for (const s of stages) {
+  exportAtlas(s.species,s.stage,s.parts,s.raw,s.closed,colors,battleSize,'battle');
+  exportAtlas(s.species,s.stage,s.parts,s.raw,s.closed,colors,32,'follower');
+  copyFileSync(join(s.folder,'full.png'),join(root,'public','sprites',s.species,String(s.stage),'source.png'));
 }
-console.log('Kitsune: '+colors.length+' shared colors; battle '+battleSize+'px, follower 32px.');
+console.log(speciesIds.length+' Mythlings: '+colors.length+' shared colors; battle '+battleSize+'px, follower 32px.');

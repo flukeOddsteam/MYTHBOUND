@@ -103,3 +103,22 @@ export function fireStamp(size: number, pivot: Point): Raster {
     { b: deepBlue, l: brightBlue, w: white });
   return raster;
 }
+
+// Keep the eye and lid on the moving head or face part. RGB stays in the atlas palette.
+export function paintCreatureEye(layer: Raster, point: Point, colors: RGB[]): Raster {
+  const [x,y] = scalePoint(point,layer.size);
+  const closed = {size:layer.size,data:layer.data.slice()};
+  const local = colorAt(layer.data,index(layer.size,x,y));
+  const lid = colors.reduce((best, color) => {
+    const distance = (rgb: RGB) => rgb.reduce((sum,value,i) => sum+(value-local[i])**2,0);
+    return distance(color)<distance(best)?color:best;
+  });
+  const small = layer.size < 64;
+  for (let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=(small?1:2);dx++) {
+    put(layer,x+dx,y+dy,lid,true);
+    put(closed,x+dx,y+dy,lid,true);
+  }
+  stamp(layer,[x-1,y-1],small?['##','tw']:['###.','#tw#','.##.'],{'#':ink,t:iris,w:white});
+  stamp(closed,[x-1,y],small?['##']:['###.','...#'],{'#':ink});
+  return closed;
+}

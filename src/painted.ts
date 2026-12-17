@@ -4,21 +4,21 @@ type Motion='sway'|'hang'|'bob'|'flap'|'flicker'|'orbit'|'blink';
 interface Rect {x:number;y:number;w:number;h:number}
 interface Part {
   id:string;rect:Rect;order:number;motion:Motion;pivot:[number,number];
-  amp:number;speed:number;phase:number;alternate?:number;flickerHz?:number;
+  amp:number;speed:number;phase:number;alternate?:number;blinkRect?:Rect;flickerHz?:number;
 }
 interface Atlas {
   species:string;stage:number;size:number;palette:[number,number,number][];
   parts:Part[];alternate:Rect;flameColors?:{deepBlue:[number,number,number];brightBlue:[number,number,number]};
 }
 export interface PaintedSprite {meta:Atlas;image:HTMLImageElement;flicker:HTMLCanvasElement}
-export const kitsuneAssetBase = import.meta.env.BASE_URL + 'sprites/kitsune';
+export const spriteBase = import.meta.env.BASE_URL + 'sprites/';
 function loadImage(url:string):Promise<HTMLImageElement> {
   return new Promise((resolve,reject)=>{
     const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Cannot load '+url));img.src=url;
   });
 }
-export async function loadSprite(stage:number,mode:'battle'|'follower'='battle'):Promise<PaintedSprite> {
-  const path=kitsuneAssetBase+'/'+stage+'/'+mode;
+export async function loadSprite(stage:number,mode:'battle'|'follower'='battle',species='kitsune'):Promise<PaintedSprite> {
+  const path=spriteBase+species+'/'+stage+'/'+mode;
   const [response,image]=await Promise.all([fetch(path+'.json'),loadImage(path+'.png')]);
   if(!response.ok) throw Error('Cannot load '+path+'.json');
   const meta=await response.json() as Atlas;
@@ -57,7 +57,9 @@ function blit(c:CanvasRenderingContext2D,img:CanvasImageSource,r:Rect,x:number,y
   c.drawImage(img,r.x,r.y,r.w,r.h,x,y,w,h);
 }
 function drawPart(c:CanvasRenderingContext2D,s:PaintedSprite,p:Part,t:number,strength:number,animate:boolean) {
-  const r=p.rect,n=s.meta.size;
+  const blink = p.blinkRect && (t*.23+p.order*.037)%1 > .965;
+  const r=animate && blink ? p.blinkRect! : p.rect;
+  const n=s.meta.size;
   let image:CanvasImageSource=s.image,rect=r,dx=0,dy=0;
   if(!animate) {blit(c,image,r,0,0);return;}
   const phase=t*p.speed*Math.PI*2+p.phase;
