@@ -1,0 +1,137 @@
+{
+  "species": "bennu",
+  "stage": 2,
+  "canvas": 1024,
+  "parts": [
+    {
+      "id": "body",
+      "file": "body.png",
+      "order": 0,
+      "maskColor": [
+        245,
+        66,
+        66
+      ],
+      "motion": "bob",
+      "pivot": [
+        512,
+        747
+      ],
+      "amp": 0,
+      "speed": 0.8,
+      "phase": 0
+    },
+    {
+      "id": "wing-01",
+      "file": "wing-01.png",
+      "order": 1,
+      "maskColor": [
+        66,
+        118,
+        245
+      ],
+      "motion": "flap",
+      "pivot": [
+        348,
+        545
+      ],
+      "amp": 1,
+      "speed": 1,
+      "phase": 0.24
+    },
+    {
+      "id": "wing-02",
+      "file": "wing-02.png",
+      "order": 2,
+      "maskColor": [
+        170,
+        245,
+        66
+      ],
+      "motion": "flap",
+      "pivot": [
+        461,
+        564
+      ],
+      "amp": 1,
+      "speed": 1,
+      "phase": 0.48
+    },
+    {
+      "id": "head-01",
+      "file": "head-01.png",
+      "order": 3,
+      "maskColor": [
+        245,
+        66,
+        223
+      ],
+      "motion": "bob",
+      "pivot": [
+        378,
+        545
+      ],
+      "amp": 1,
+      "speed": 0.84,
+      "phase": 0.75,
+      "eye": [
+        402,
+        255
+      ]
+    },
+    {
+      "id": "crest-fire",
+      "file": "crest-fire.png",
+      "order": 4,
+      "maskColor": [
+        66,
+        245,
+        215
+      ],
+      "motion": "flicker",
+      "pivot": [
+        443,
+        225
+      ],
+      "amp": 1,
+      "speed": 3.6,
+      "phase": 0
+    },
+    {
+      "id": "plume-01",
+      "file": "plume-01.png",
+      "order": 5,
+      "maskColor": [
+        245,
+        163,
+        66
+      ],
+      "motion": "hang",
+      "pivot": [
+        512,
+        628
+      ],
+      "amp": 2,
+      "speed": 0.75,
+      "phase": 0.7
+    },
+    {
+      "id": "plume-02",
+      "file": "plume-02.png",
+      "order": 6,
+      "maskColor": [
+        110,
+        66,
+        245
+      ],
+      "motion": "hang",
+      "pivot": [
+        514,
+        662
+      ],
+      "amp": 2,
+      "speed": 0.75,
+      "phase": 1.4
+    }
+  ]
+}
