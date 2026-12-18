@@ -1,0 +1,65 @@
+:root {
+  color-scheme:dark;
+  font-family: "Noto Sans Thai",Thonburi,system-ui,sans-serif;
+  color:#f1ead0;background:#142329;
+  --muted:#b7c4a5;--line:#3c534b;--gold:#efd298;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#2b4241 0,#192e32 42%,#142329 80%);min-height:100dvh}
+button,a{-webkit-tap-highlight-color:transparent}
+button,a:focus-visible{outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:2px solid #f8d88f}
+button{font:inherit;cursor:pointer;touch-action:none;color:inherit}
+.bar{height:58px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 max(16px,calc((100vw - 1472px)/2));background:#17282d}
+.brand{font:700 20px Georgia,serif;letter-spacing:.1em;color:var(--gold);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.brand i,.location i{width:9px;height:9px;transform:rotate(45deg);background:#d3ab68;box-shadow:0 0 0 2px #856d4c}
+.bar a{min-height:44px;display:flex;align-items:center;padding:0 7px;text-decoration:none;color:#d9cba3;font-size:13px;white-space:nowrap}
+main{max-width:1504px;margin:auto;padding:0 16px 20px}
+.title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:14px 0 10px}
+.region{color:#c5cd9a;font-size:11px;letter-spacing:.04em}
+h1{font-size:clamp(22px,4vw,33px);line-height:1.22;margin:2px 0 0;font-weight:720}
+.health{display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:12px;color:#d8cfab}
+.hearts{color:#e8a186;font-size:17px;letter-spacing:2px}
+.viewport{position:relative;margin-inline:auto;overflow:hidden;min-width:0;isolation:isolate;background:#8ba861;outline:1px solid #577264;box-shadow:0 7px 24px #101b20a0;border-radius:8px}
+canvas{display:block;max-width:none;image-rendering:pixelated;touch-action:none}
+.location{position:absolute;top:9px;left:9px;padding:4px 7px;background:#233b38;color:#f2ebcd;border:1px solid #7d9572;border-radius:4px;font-size:10px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.location i{width:4px;height:4px;box-shadow:none}
+.dialogue{position:absolute;left:9px;right:9px;bottom:9px;max-width:560px;margin-inline:auto;background:#1e3336;border:2px solid #c5a975;box-shadow:3px 3px #17282c;border-radius:5px;padding:10px 12px}
+.dialogue strong{color:#f4cf8c;font-size:14px}
+.dialogue p{margin:3px 0 5px;font-size:15px;line-height:1.45}
+.dialogue span{font-size:11px;color:#b9caa5;display:block;text-align:right}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px auto 0;max-width:500px;user-select:none;touch-action:none}
+.dpad{display:grid;grid-template:repeat(3,46px)/repeat(3,46px);gap:2px}
+.dpad button{border:1px solid #708b78;background:#2e4646;border-radius:7px;font-size:16px;min-width:44px;min-height:44px}
+.dpad button:active{background:#687f65}
+.dpad button[data-dir=up]{grid-area:1/2}
+.dpad button[data-dir=left]{grid-area:2/1}
+.dpad button[data-dir=right]{grid-area:2/3}
+.dpad button[data-dir=down]{grid-area:3/2}
+.dpad i{grid-area:2/2;background:#344c49;border:1px solid #587064;border-radius:7px;position:relative}
+.dpad i:after{content:"";position:absolute;inset:17px;background:#a9b28e;transform:rotate(45deg)}
+.actions{display:flex;gap:10px;align-items:center}
+.actions div{display:grid;justify-items:center;gap:4px}
+.actions div:first-child{margin-top:30px}
+.actions button{height:56px;width:56px;border-radius:50%;background:#646b59;color:#fff2ca;border:2px solid #9a9f79;box-shadow:0 3px #263a39;font-weight:800;font-size:22px}
+.actions button#confirm{background:#92704f;border-color:#c8a56d}
+.actions button:active{translate:0 2px;box-shadow:none;background:#937952}
+.actions small{color:#d5d7b5;font-size:11px}
+.keys,.touch-help,.audit{margin:13px 0 0;text-align:center;font-size:12px;color:#afc1a9;overflow-wrap:anywhere}
+.keys span{margin:0 5px}
+kbd{border:1px solid #60766a;border-radius:3px;padding:0 3px;margin-inline:2px;color:#ebdfb9}
+.touch-help{display:none}
+@media(max-width:540px){
+  .bar{height:50px;padding-inline:13px}.brand{font-size:17px}
+  main{padding-inline:12px}.keys{display:none}.touch-help{display:block}
+  .controls{padding-inline:3px}
+}
+@media(orientation:landscape) and (max-height:480px){
+  .bar{height:44px}.title{display:none}
+  main{padding:4px 10px 7px}
+  .play{display:grid;grid-template-columns:minmax(0,1fr) 142px;align-items:center;gap:9px}
+  .controls{flex-direction:column;gap:12px;margin:0}
+  .actions div:first-child{margin-top:0}
+  .actions button{height:48px;width:48px}
+  .touch-help,.keys{display:none}
+}
