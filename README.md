@@ -1,10 +1,10 @@
 # MYTHBOUND
 
-An original folklore creature RPG in development. The Art Lab previews all six Mythlings. Game systems are future milestones.
+An original folklore creature RPG in development. Explore Wasan Village with Kitsune, or visit the Art Lab to preview all six Mythlings.
 
 ## Open on your phone
 
-The site updates after each successful deployment from `main`. [MYTHBOUND Art Lab on GitHub Pages](https://flukeoddsteam.github.io/MYTHBOUND/)
+The site updates after each successful deployment from `main`. [Play MYTHBOUND on GitHub Pages](https://flukeoddsteam.github.io/MYTHBOUND/)
 
 ## Run locally
 
@@ -15,7 +15,9 @@ npm ci
 npm run dev
 ```
 
-Open the Vite URL. Thai is the default; use **EN** for English. Use the Mythling selector to compare all three stages of each creature in painted, native pixel, enlarged pixel, and animated views. Pause, adjust wind, preview evolution, or enable the code drawn fallback. The original six species code studio remains at `/legacy.html`.
+Open the Vite URL for Wasan Village. Use the touch D-pad and A/B buttons, or walk with the arrows or WASD, interact with Z, and close dialogue with X. Face an NPC, sign, door, or the shrine to interact. The northern guard blocks the Route 1 exit.
+
+Use the Art Lab link or open `/artlab.html` to see all six Mythlings. Thai is the default; use **EN** for English. Use the Mythling selector to compare all three stages of each creature in painted, native pixel, enlarged pixel, and animated views. Pause, adjust wind, preview evolution, or enable the code drawn fallback. The original six species code studio remains at `/legacy.html`.
 
 ## Art pipeline
 
@@ -36,10 +38,13 @@ The five additional creatures follow the same source layout. Their traced parts,
 
 ## Review and checks
 
-- `/?lang=en&capture=1` freezes the review at a reproducible phase.
-- `/?lang=en&capture=1&zoom=3` shows a 3× comparison.
-- `/?lang=en&capture=1&audit=1` samples 3,240 animated battle and follower frames across all six Mythlings and reports fractional blits, partial alpha, off-palette pixels and empty frames.
-- Sheets with native and 4× sprites are in [docs/screenshots](docs/screenshots). Navigate directly to a creature with `?mythling=naga`, for example.
+- Village screenshots at [1×](docs/screenshots/village-1x.png) and [3×](docs/screenshots/village-3x.png), plus a [390px touch walkthrough](docs/screenshots/village-phone.gif).
+- `/?audit=1` reports integer drawing and follower alpha checks for the village.
+
+- `/artlab.html?lang=en&capture=1` freezes the review at a reproducible phase.
+- `/artlab.html?lang=en&capture=1&zoom=3` shows a 3× comparison.
+- `/artlab.html?lang=en&capture=1&audit=1` samples 3,240 animated battle and follower frames across all six Mythlings and reports fractional blits, partial alpha, off-palette pixels and empty frames.
+- Sheets with native and 4× sprites are in [docs/screenshots](docs/screenshots). Navigate directly to a creature with `/artlab.html?mythling=naga`, for example.
 
 ```sh
 npm run typecheck
